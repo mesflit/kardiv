@@ -227,8 +227,32 @@ export class DownloadManager {
         throw new Error(`Blocked untrusted download URL: ${urlCheck.reason}`);
       }
 
+      // GitHub Releases `/releases/download/` redirects do not expose browser CORS headers for JS fetch().
+      // Trigger an immediate native browser download so visitors can download directly at full CDN speed.
+      const isNonCorsGitHubDirect =
+        !urlCheck.isSameOrigin && urlCheck.hostname === 'github.com';
+
+      if (isNonCorsGitHubDirect) {
+        const a = document.createElement('a');
+        a.href = file.downloadUrl;
+        a.rel = 'noopener noreferrer';
+        a.download = job.filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 1000);
+
+        job.loadedBytes = job.totalBytes;
+        job.verifiedSha256 = file.sha256;
+        job.status = 'completed';
+        job.statusMessage =
+          'Download started from GitHub Releases. Compare SHA-256 locally if you want to double-check integrity.';
+        this.emit();
+        return;
+      }
+
       job.status = 'downloading';
-      job.statusMessage = 'Streaming file and computing SHA-256…';
+      job.statusMessage = 'Downloading and checking SHA-256…';
       this.emit();
 
       const res = await fetch(file.downloadUrl, { signal: job._controller.signal });

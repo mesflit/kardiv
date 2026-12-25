@@ -1,0 +1,37 @@
+{
+  "id": "yingyongbao",
+  "name": "应用宝 (Tencent MyApp)",
+  "summary": "Official Android app store and download manager by Tencent for discovering, installing, and updating Android applications and games.",
+  "publisher": "深圳市腾讯计算机系统有限公司 (Tencent)",
+  "version": "9.3.2",
+  "license": "Proprietary (Freeware)",
+  "contentType": "android-app",
+  "categories": ["android-resources"],
+  "subcategories": ["apps"],
+  "tags": ["android", "apk", "app-store", "tencent", "yingyongbao"],
+  "coverImage": "./covers/yingyongbao.svg",
+  "uploadedAt": "2026-12-25T18:13:06Z",
+  "updatedAt": "2026-12-25T18:13:06Z",
+  "releaseTag": "item/yingyongbao/v9.3.2",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item/yingyongbao/v9.3.2",
+  "featured": true,
+  "provenance": {
+    "sourceType": "official-vendor-apk",
+    "sourceUrl": "https://sj.qq.com/appdetail/com.tencent.android.qqdownloader",
+    "packageName": "com.tencent.android.qqdownloader",
+    "verifiedBy": "GitHub Releases SHA-256 digest",
+    "integrityNote": "SHA-256 verifies that the downloaded APK matches the published release asset bit-for-bit; verify APK signatures before installing."
+  },
+  "files": [
+    {
+      "fileId": "yingyongbao-apk",
+      "label": "应用宝 Android APK (v9.3.2)",
+      "filename": "应用宝.apk",
+      "size": 52198081,
+      "mimeType": "application/vnd.android.package-archive",
+      "sha256": "ec807143f1a315ec590b494188d625fae8ba4febe24568e8f81f2b707e5c8b73",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item/yingyongbao/v9.3.2/default.apk"
+    }
+  ]
+}
