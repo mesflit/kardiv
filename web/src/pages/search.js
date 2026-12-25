@@ -1,5 +1,5 @@
 /**
- * Full Search Results page with typo tolerance, weighted ranking, combined filters, and highlighting.
+ * Friendly Search Results page with highlighting, typo tolerance, and combined filters.
  */
 
 import { escapeHtml } from '../../../packages/shared/index.js';
@@ -23,10 +23,10 @@ export function renderSearchPage(container, { catalog, searchIndex, categoriesBy
 
   container.innerHTML = `
     <div style="margin-bottom:1.5rem;">
-      <div class="eyebrow">Client-Side Search Index</div>
-      <h1 class="page-title" style="margin-top:0.3rem;">
-        ${q ? `Search results for “${escapeHtml(q)}”` : 'Search the Archive'}
+      <h1 class="page-title">
+        ${q ? `Results for “${escapeHtml(q)}”` : 'Search'}
       </h1>
+      <p class="subtitle">Search across titles, descriptions, tags, publishers, and filenames.</p>
     </div>
 
     <form id="search-page-form" class="filter-bar" role="search">
@@ -36,10 +36,10 @@ export function renderSearchPage(container, { catalog, searchIndex, categoriesBy
         type="search"
         class="filter-input"
         value="${escapeHtml(q)}"
-        placeholder="Search titles, descriptions, tags, publishers, versions, filenames…"
+        placeholder="Type a name, keyword, or filename…"
       />
 
-      <label for="sp-cat" class="sr-only">Category filter</label>
+      <label for="sp-cat" class="sr-only">Category</label>
       <select id="sp-cat" class="filter-select">
         <option value="">All categories</option>
         ${catalog.categories
@@ -50,30 +50,32 @@ export function renderSearchPage(container, { catalog, searchIndex, categoriesBy
           .join('')}
       </select>
 
-      <label for="sp-del" class="sr-only">Delivery filter</label>
+      <label for="sp-del" class="sr-only">File type</label>
       <select id="sp-del" class="filter-select">
-        <option value="">Any delivery</option>
-        <option value="direct"${delivery === 'direct' ? ' selected' : ''}>Direct single asset</option>
-        <option value="split"${delivery === 'split' ? ' selected' : ''}>Split multi-chunk</option>
+        <option value="">All file sizes</option>
+        <option value="direct"${delivery === 'direct' ? ' selected' : ''}>Standard download</option>
+        <option value="split"${delivery === 'split' ? ' selected' : ''}>Large multi-part file</option>
       </select>
 
-      <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+      <button type="submit" class="btn btn-primary btn-sm">Search</button>
     </form>
 
-    <div class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:1rem;">
-      ${results.length} ${results.length === 1 ? 'matching edition' : 'matching editions'}
-      ${q ? ` · includes case-insensitive & typo-tolerant matching` : ''}
+    <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:500;margin-bottom:1rem;">
+      ${results.length} ${results.length === 1 ? 'result' : 'results'} found
     </div>
 
     ${
       results.length === 0
         ? `<div class="state-panel">
-            <div class="eyebrow">Empty Results</div>
-            <h2>No archived editions matched “${escapeHtml(q || 'your filters')}”.</h2>
-            <p>Check spelling, try broader terms (like <code>linux</code>, <code>apk</code>, <code>pdf</code>, or <code>split-archive</code>), or browse by category.</p>
+            <h2>${catalog.items.length === 0 ? 'The archive is empty' : `No results for “${escapeHtml(q || 'your filters')}”`}</h2>
+            <p>${
+              catalog.items.length === 0
+                ? 'Publish your first file using the Kardiv CLI to make it searchable here.'
+                : 'Check your spelling, try a shorter keyword, or browse by category.'
+            }</p>
             <div style="display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;">
-              <a href="#/browse" class="btn btn-primary btn-sm">Browse all editions</a>
-              <a href="#/categories" class="btn btn-secondary btn-sm">Explore categories</a>
+              <a href="#/categories" class="btn btn-primary btn-sm">Browse Categories</a>
+              <a href="#/" class="btn btn-secondary btn-sm">Back Home</a>
             </div>
           </div>`
         : `<div class="grid-3">${results

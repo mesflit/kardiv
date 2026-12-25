@@ -1,5 +1,5 @@
 /**
- * Browse All Content page with multi-facet filtering, sorting, and grid/ledger view switch.
+ * Explore / Browse All Content page with intuitive filters, sorting, and grid/list views.
  */
 
 import { escapeHtml } from '../../../packages/shared/index.js';
@@ -8,6 +8,24 @@ import { icon } from '../lib/icons.js';
 import { searchDocuments } from '../lib/search-engine.js';
 
 export function renderBrowsePage(container, { catalog, searchIndex, categoriesById }) {
+  if (catalog.items.length === 0) {
+    container.innerHTML = `
+      <div style="margin-bottom:1.5rem;">
+        <h1 class="page-title">Explore</h1>
+        <p class="subtitle">Browse every published app, book, dataset, and file in the library.</p>
+      </div>
+      <div class="state-panel">
+        <h2>No items published yet</h2>
+        <p>This library is currently empty. Publish your first file using the Kardiv CLI and it will automatically appear here.</p>
+        <div style="display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;">
+          <a href="#/docs" class="btn btn-primary btn-sm">How to Publish</a>
+          <a href="#/categories" class="btn btn-secondary btn-sm">View Categories</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   const state = {
     query: '',
     category: '',
@@ -31,7 +49,7 @@ export function renderBrowsePage(container, { catalog, searchIndex, categoriesBy
 
     const countEl = container.querySelector('#browse-count');
     if (countEl) {
-      countEl.textContent = `${matches.length} of ${catalog.itemCount} editions`;
+      countEl.textContent = `Showing ${matches.length} of ${catalog.itemCount} items`;
     }
 
     const mount = container.querySelector('#browse-results');
@@ -40,10 +58,9 @@ export function renderBrowsePage(container, { catalog, searchIndex, categoriesBy
     if (matches.length === 0) {
       mount.innerHTML = `
         <div class="state-panel">
-          <div class="eyebrow">No Matching Records</div>
-          <h2>No editions match the active filters.</h2>
-          <p>Broaden your category, license, or delivery filter to view archived releases.</p>
-          <button type="button" class="btn btn-secondary" id="reset-browse-filters">Reset all filters</button>
+          <h2>No matching items</h2>
+          <p>Try clearing a filter or searching with different words.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-browse-filters">Reset filters</button>
         </div>
       `;
       mount.querySelector('#reset-browse-filters')?.addEventListener('click', () => {
@@ -78,13 +95,13 @@ export function renderBrowsePage(container, { catalog, searchIndex, categoriesBy
 
   container.innerHTML = `
     <div style="margin-bottom:1.5rem;">
-      <div class="eyebrow">Full Catalog Index</div>
-      <h1 class="page-title" style="margin-top:0.3rem;">Browse Archive</h1>
+      <h1 class="page-title">Explore</h1>
+      <p class="subtitle">Filter by category, file type, or license to find what you need.</p>
     </div>
 
     <div class="filter-bar" role="region" aria-label="Catalog filters">
       <label for="browse-q" class="sr-only">Filter by keyword</label>
-      <input id="browse-q" type="search" class="filter-input" placeholder="Filter by title, tag, publisher, filename…" />
+      <input id="browse-q" type="search" class="filter-input" placeholder="Filter by name, tag, or filename…" />
 
       <label for="browse-cat" class="sr-only">Category</label>
       <select id="browse-cat" class="filter-select">
@@ -94,11 +111,11 @@ export function renderBrowsePage(container, { catalog, searchIndex, categoriesBy
           .join('')}
       </select>
 
-      <label for="browse-delivery" class="sr-only">Delivery mode</label>
+      <label for="browse-delivery" class="sr-only">File type</label>
       <select id="browse-delivery" class="filter-select">
-        <option value="">All delivery modes</option>
-        <option value="direct">Direct single-asset</option>
-        <option value="split">Split multi-chunk (&gt;2 GiB capable)</option>
+        <option value="">All file sizes</option>
+        <option value="direct">Standard download</option>
+        <option value="split">Large multi-part file</option>
       </select>
 
       <label for="browse-license" class="sr-only">License</label>
@@ -110,24 +127,24 @@ export function renderBrowsePage(container, { catalog, searchIndex, categoriesBy
       <label for="browse-sort" class="sr-only">Sort order</label>
       <select id="browse-sort" class="filter-select">
         <option value="updated">Recently updated</option>
-        <option value="added">Recently added</option>
-        <option value="name">Title (A–Z)</option>
+        <option value="added">Newest added</option>
+        <option value="name">Name (A–Z)</option>
         <option value="size-desc">Largest first</option>
         <option value="size-asc">Smallest first</option>
       </select>
 
       <div style="display:flex;gap:0.25rem;margin-left:auto;">
-        <button type="button" id="view-grid-btn" class="icon-btn" aria-label="Card grid view" title="Grid view">
+        <button type="button" id="view-grid-btn" class="icon-btn" aria-label="Grid view" title="Grid view">
           ${icon('grid', 15)}
         </button>
-        <button type="button" id="view-table-btn" class="icon-btn" aria-label="Ledger table view" title="Ledger table view">
+        <button type="button" id="view-table-btn" class="icon-btn" aria-label="List view" title="List view">
           ${icon('list', 15)}
         </button>
       </div>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-      <span id="browse-count" class="font-mono" style="font-size:0.78rem;color:var(--ink-muted);"></span>
+    <div style="margin-bottom:1rem;">
+      <span id="browse-count" style="font-size:0.84rem;color:var(--ink-muted);font-weight:500;"></span>
     </div>
 
     <div id="browse-results"></div>

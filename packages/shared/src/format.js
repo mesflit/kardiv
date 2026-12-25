@@ -2,7 +2,7 @@
  * Human-readable formatting utilities for sizes, transfer speeds, ETA, dates, and hashes.
  */
 
-const UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
+const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 
 export function formatBytes(bytes, decimals = 2) {
   if (!Number.isFinite(bytes) || bytes < 0) return '0 B';

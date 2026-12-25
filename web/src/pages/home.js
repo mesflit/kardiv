@@ -1,14 +1,15 @@
 /**
- * Homepage — Swiss Archival Editorial catalog overview.
- * Displays real, honest catalog metrics (zero fake download counts or marketing fluff).
+ * Modern, welcoming homepage for Kardiv.
+ * Adapts cleanly whether the archive has 0 items (ready to publish) or hundreds of entries.
  */
 
-import { escapeHtml, formatBytes } from '../../../packages/shared/index.js';
+import { escapeHtml } from '../../../packages/shared/index.js';
 import { renderEditionCard, renderLedgerTable } from '../components/cards.js';
-import { icon } from '../lib/icons.js';
+import { categoryIcon, icon } from '../lib/icons.js';
 import { navigate } from '../lib/router.js';
 
 export function renderHomePage(container, { catalog, categoriesById }) {
+  const hasItems = catalog.items.length > 0;
   const featured = catalog.items.filter((i) => i.featured).slice(0, 3);
   const recentlyAdded = [...catalog.items]
     .sort((a, b) => Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt))
@@ -17,153 +18,159 @@ export function renderHomePage(container, { catalog, categoriesById }) {
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
     .slice(0, 6);
 
-  const totalFiles = catalog.items.reduce((s, i) => s + i.fileCount, 0);
-  const totalBytes = catalog.items.reduce((s, i) => s + i.totalSize, 0);
-
   container.innerHTML = `
-    <section class="archive-masthead" aria-label="Archive introduction">
-      <div>
-        <div class="eyebrow">Open Archival Distribution · GitHub Releases</div>
-        <h1 class="display-title" style="margin-top:0.5rem;">
-          Verifiable digital editions,<br />served from open releases.
-        </h1>
-        <p class="masthead-lead">
-          Kardiv indexes software, operating systems, books, datasets, and design assets stored directly on
-          GitHub Releases. Every file ships with a SHA-256 digest; multi-gigabyte archives split automatically
-          and reassemble transparently in your browser.
-        </p>
-      </div>
+    <section class="home-hero" aria-label="Search the library">
+      <h1 class="display-title">Open digital library &amp; downloads</h1>
+      <p class="home-hero-sub">
+        Find and download free, open-source apps, books, tools, and large files — verified automatically in your browser, with no account required.
+      </p>
 
-      <div class="masthead-search-panel">
-        <div class="eyebrow">Query the Catalog</div>
-        <form id="home-search-form" class="masthead-search-form" role="search">
-          <label for="home-search-input" class="sr-only">Search digital archive</label>
-          <input
-            id="home-search-input"
-            type="search"
-            class="masthead-search-input"
-            placeholder="Try “alpine”, “apk”, “cartography”, “split”…"
-          />
-          <button type="submit" class="btn btn-primary">Search</button>
-        </form>
-        <div class="masthead-ledger">
-          <span><strong>${catalog.itemCount}</strong> editions</span>
-          <span><strong>${totalFiles}</strong> verified assets</span>
-          <span><strong>${formatBytes(totalBytes)}</strong> indexed</span>
-          <span><strong>${catalog.categories.length}</strong> categories</span>
-        </div>
+      <form id="home-search-form" class="hero-search-form" role="search">
+        <label for="home-search-input" class="sr-only">Search files, apps, or books</label>
+        <input
+          id="home-search-input"
+          type="search"
+          class="hero-search-input"
+          placeholder="Search apps, books, operating systems, tools…"
+        />
+        <button type="submit" class="btn btn-primary">${icon('search', 16)} Search</button>
+      </form>
+
+      <div class="category-pills" aria-label="Quick categories">
+        ${catalog.categories
+          .map(
+            (cat) => `
+              <a href="#/categories/${encodeURIComponent(cat.id)}" class="cat-pill">
+                ${categoryIcon(cat.id, 15)}
+                <span>${escapeHtml(cat.name)}</span>
+              </a>
+            `
+          )
+          .join('')}
       </div>
     </section>
 
-    <section class="section-block" aria-labelledby="featured-heading">
-      <div class="section-header">
-        <div>
-          <div class="eyebrow">Curated Highlights</div>
-          <h2 id="featured-heading" class="section-heading">Featured Editions</h2>
-        </div>
-        <a href="#/browse" class="section-link">Browse all editions ${icon('arrowRight', 14)}</a>
-      </div>
-      <div class="grid-3">
-        ${featured.map((item) => renderEditionCard(item, categoriesById)).join('')}
-      </div>
-    </section>
+    ${
+      !hasItems
+        ? `
+          <section class="section-block" aria-labelledby="empty-archive-heading">
+            <div class="onboarding-card">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+                <div>
+                  <span class="badge badge-verified" style="margin-bottom:0.55rem;">${icon('shieldCheck', 13)} Ready to publish</span>
+                  <h2 id="empty-archive-heading" class="section-heading" style="font-size:1.4rem;">Your archive is clean and empty</h2>
+                  <p class="subtitle" style="margin-top:0.3rem;max-width:58ch;">
+                    No sample files are included. Publish your first real app, book, ISO, or archive in three simple steps — Kardiv handles hashing, large-file splitting, and publishing automatically.
+                  </p>
+                </div>
+                <a href="#/docs" class="btn btn-secondary btn-sm">Read Publishing Guide ${icon('arrowRight', 14)}</a>
+              </div>
+
+              <div class="steps-grid">
+                <div class="step-box">
+                  <span class="step-num">1</span>
+                  <h3>Pick any file or folder</h3>
+                  <p>Works with apps, APKs, PDFs, ZIPs, datasets, or multi-gigabyte ISOs. Files over 1.8 GB split automatically.</p>
+                </div>
+                <div class="step-box">
+                  <span class="step-num">2</span>
+                  <h3>Upload with Kardiv CLI</h3>
+                  <p>Run one command locally with your GitHub token to upload assets safely to a GitHub Release with SHA-256 checksums.</p>
+                </div>
+                <div class="step-box">
+                  <span class="step-num">3</span>
+                  <h3>Push &amp; go live automatically</h3>
+                  <p>Push the generated metadata to <code>main</code>. GitHub Actions validates everything and updates this site automatically.</p>
+                </div>
+              </div>
+
+              <pre class="cmd-snippet"><code># Example: publish your first file to GitHub Releases
+export KARDIV_GITHUB_TOKEN="github_pat_..."
+node packages/cli/bin/kardiv.js publish ./my-file.zip --id my-first-release --version 1.0.0</code></pre>
+            </div>
+          </section>
+        `
+        : `
+          ${
+            featured.length > 0
+              ? `
+                <section class="section-block" aria-labelledby="featured-heading">
+                  <div class="section-header">
+                    <h2 id="featured-heading" class="section-heading">Featured</h2>
+                    <a href="#/browse" class="section-link">See all ${icon('arrowRight', 15)}</a>
+                  </div>
+                  <div class="grid-3">
+                    ${featured.map((item) => renderEditionCard(item, categoriesById)).join('')}
+                  </div>
+                </section>
+              `
+              : ''
+          }
+
+          <section class="section-block" aria-labelledby="recent-added-heading">
+            <div class="section-header">
+              <h2 id="recent-added-heading" class="section-heading">Recently Added</h2>
+              <a href="#/recent" class="section-link">View all ${icon('arrowRight', 15)}</a>
+            </div>
+            <div class="grid-4">
+              ${recentlyAdded.map((item) => renderEditionCard(item, categoriesById)).join('')}
+            </div>
+          </section>
+
+          ${
+            catalog.collections.length > 0
+              ? `
+                <section class="section-block" aria-labelledby="collections-heading">
+                  <div class="section-header">
+                    <h2 id="collections-heading" class="section-heading">Curated Collections</h2>
+                    <a href="#/collections" class="section-link">All collections ${icon('arrowRight', 15)}</a>
+                  </div>
+                  <div class="grid-3">
+                    ${catalog.collections
+                      .map(
+                        (col) => `
+                          <a href="#/collections/${encodeURIComponent(col.id)}" class="collection-card">
+                            <span class="badge" style="width:fit-content;">${col.itemIds.length} items</span>
+                            <h3 style="font-size:1.08rem;">${escapeHtml(col.title)}</h3>
+                            <p style="margin:0;color:var(--ink-secondary);font-size:0.88rem;">${escapeHtml(col.subtitle)}</p>
+                          </a>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                </section>
+              `
+              : ''
+          }
+
+          <section class="section-block" aria-labelledby="updated-heading">
+            <div class="section-header">
+              <h2 id="updated-heading" class="section-heading">Latest Updates</h2>
+              <a href="#/updated" class="section-link">All updates ${icon('arrowRight', 15)}</a>
+            </div>
+            ${renderLedgerTable(recentlyUpdated, categoriesById)}
+          </section>
+        `
+    }
 
     <section class="section-block" aria-labelledby="categories-heading">
       <div class="section-header">
-        <div>
-          <div class="eyebrow">Data-Driven Taxonomy</div>
-          <h2 id="categories-heading" class="section-heading">Explore by Category</h2>
-        </div>
-        <a href="#/categories" class="section-link">All categories ${icon('arrowRight', 14)}</a>
+        <h2 id="categories-heading" class="section-heading">Browse by Category</h2>
+        <a href="#/categories" class="section-link">All categories ${icon('arrowRight', 15)}</a>
       </div>
       <div class="grid-4">
         ${catalog.categories
           .map(
             (cat) => `
               <a href="#/categories/${encodeURIComponent(cat.id)}" class="category-tile">
-                <div class="category-tile-top">
-                  <span>${escapeHtml(cat.code)}</span>
-                  <span>${cat.itemCount} ${cat.itemCount === 1 ? 'entry' : 'entries'}</span>
-                </div>
+                <div class="category-icon-box">${categoryIcon(cat.id, 20)}</div>
                 <h3>${escapeHtml(cat.name)}</h3>
                 <p>${escapeHtml(cat.shortDescription)}</p>
+                <div class="category-count">${cat.itemCount} ${cat.itemCount === 1 ? 'item' : 'items'}</div>
               </a>
             `
           )
           .join('')}
-      </div>
-    </section>
-
-    <section class="section-block" aria-labelledby="collections-heading">
-      <div class="section-header">
-        <div>
-          <div class="eyebrow">Editorial Compilations</div>
-          <h2 id="collections-heading" class="section-heading">Curated Collections</h2>
-        </div>
-        <a href="#/collections" class="section-link">All collections ${icon('arrowRight', 14)}</a>
-      </div>
-      <div class="grid-3">
-        ${catalog.collections
-          .map(
-            (col) => `
-              <a href="#/collections/${encodeURIComponent(col.id)}" class="collection-card">
-                <div class="eyebrow">${escapeHtml(col.code)} · ${col.itemIds.length} Editions</div>
-                <h3 class="font-serif" style="font-size:1.25rem;">${escapeHtml(col.title)}</h3>
-                <p style="margin:0;color:var(--ink-secondary);font-size:0.87rem;">${escapeHtml(col.subtitle)}</p>
-                <div class="font-mono" style="margin-top:auto;padding-top:0.5rem;font-size:0.73rem;color:var(--ink-muted);">
-                  Curated by ${escapeHtml(col.curator)}
-                </div>
-              </a>
-            `
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <section class="section-block" aria-labelledby="recent-added-heading">
-      <div class="section-header">
-        <div>
-          <div class="eyebrow">New Accessions</div>
-          <h2 id="recent-added-heading" class="section-heading">Recently Added</h2>
-        </div>
-        <a href="#/recent" class="section-link">View accession log ${icon('arrowRight', 14)}</a>
-      </div>
-      <div class="grid-4">
-        ${recentlyAdded.map((item) => renderEditionCard(item, categoriesById)).join('')}
-      </div>
-    </section>
-
-    <section class="section-block" aria-labelledby="updated-heading">
-      <div class="section-header">
-        <div>
-          <div class="eyebrow">Release Ledger</div>
-          <h2 id="updated-heading" class="section-heading">Recently Updated Editions</h2>
-        </div>
-        <a href="#/updated" class="section-link">Full update log ${icon('arrowRight', 14)}</a>
-      </div>
-      ${renderLedgerTable(recentlyUpdated, categoriesById)}
-    </section>
-
-    <section class="section-block" aria-label="Archival integrity and verification">
-      <div class="side-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:0;">
-        <div>
-          <div class="eyebrow">Zero Backend · Full Provenance</div>
-          <h2 class="section-heading" style="margin-top:0.35rem;">Built to verify, not merely link.</h2>
-          <p style="color:var(--ink-secondary);font-size:0.89rem;margin:0.65rem 0 0;">
-            Try Kardiv's live split-file reconstruction right now on
-            <a href="#/item/orbital-telemetry-corpus" style="color:var(--accent);text-decoration:underline;">Orbital Telemetry Corpus</a>
-            (4-part verified archive) or single-asset hashing on
-            <a href="#/item/unix-systems-primer" style="color:var(--accent);text-decoration:underline;">Unix Systems Primer</a>.
-          </p>
-        </div>
-        <div>
-          <div class="eyebrow">Integrity vs. Safety</div>
-          <p style="color:var(--ink-secondary);font-size:0.87rem;margin:0.45rem 0 0;">
-            Every asset download is checked against its published SHA-256 digest before saving. Cryptographic
-            digests prove byte-for-byte integrity from release publication—they do not guarantee that upstream
-            software is bug-free or harmless. Review <a href="#/security" style="color:var(--accent);text-decoration:underline;">Security & Provenance</a> before running binaries.
-          </p>
-        </div>
       </div>
     </section>
   `;

@@ -1,15 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Kardiv mark">
-  <!-- Outer archival folio slipcase -->
-  <rect x="6" y="8" width="52" height="48" rx="4" fill="#181816"/>
-  <!-- Spine hinge rule -->
-  <rect x="14" y="8" width="2.5" height="48" fill="#F6F4EF" opacity="0.22"/>
-  <!-- Indexed catalog card nested inside -->
-  <path d="M21 16H47L52 21V48H21V16Z" fill="#F6F4EF"/>
-  <!-- Top catalog notch fold -->
-  <path d="M47 16V21H52" fill="#DDD7CA"/>
-  <!-- Structural K / archival index bars -->
-  <rect x="26" y="23" width="3.5" height="18" fill="#181816"/>
-  <path d="M31.5 32L40.5 23H45L36 32L45 41H40.5L31.5 32Z" fill="#181816"/>
-  <!-- Vermilion accession seal -->
-  <circle cx="10.25" cy="18" r="2.25" fill="#B34224"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Kardiv logo">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A"/>
+  <rect x="16" y="15" width="32" height="34" rx="5" fill="#F8FAFC"/>
+  <rect x="22" y="22" width="4.5" height="20" rx="2" fill="#0F172A"/>
+  <path d="M29 32L38.5 22.5C39.2 21.8 40.3 21.8 41 22.5L42.2 23.7C42.9 24.4 42.9 25.5 42.2 26.2L36.4 32L42.2 37.8C42.9 38.5 42.9 39.6 42.2 40.3L41 41.5C40.3 42.2 39.2 42.2 38.5 41.5L29 32Z" fill="#0F766E"/>
+  <circle cx="48" cy="16" r="5" fill="#14B8A6"/>
 </svg>

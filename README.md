@@ -32,8 +32,7 @@
 # Install locked dependencies
 npm ci
 
-# Generate live local split-chunk fixtures, build static catalog, and start dev server
-npm run build:demo-fixture
+# Build static catalog and start local dev server
 npm run dev
 ```
 

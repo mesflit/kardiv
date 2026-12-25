@@ -1,7 +1,6 @@
 /**
- * Persistent Download & Verification Manager Drawer.
- * Renders real-time progress, speed, ETA, per-chunk SHA-256 states, cancel/retry,
- * and honest CLI fallback commands for oversized files on unsupported browsers.
+ * Friendly Download Manager drawer showing clear progress, speed, remaining time,
+ * verification status, cancel/retry, and terminal fallback when needed.
  */
 
 import {
@@ -29,19 +28,19 @@ export function renderDownloadDrawer(container, jobs, isOpen, manager) {
   container.innerHTML = `
     <div class="download-drawer-header">
       <div style="display:flex;align-items:center;gap:0.5rem;">
-        ${icon('shieldCheck', 16)}
-        <strong style="font-size:0.88rem;">Download & Integrity Manager</strong>
+        ${icon('download', 17)}
+        <strong style="font-size:0.92rem;">Downloads</strong>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="close-dl-drawer-btn" aria-label="Close download tray">
-        ${icon('close', 14)}
+      <button type="button" class="btn btn-ghost btn-sm" id="close-dl-drawer-btn" aria-label="Close downloads">
+        ${icon('close', 15)}
       </button>
     </div>
 
     <div class="download-drawer-body">
       ${
         jobs.length === 0
-          ? `<div style="padding:1.5rem 0.5rem;text-align:center;color:var(--ink-muted);font-size:0.86rem;">
-              No active downloads. Select any file or split archive in the catalog to verify and save it.
+          ? `<div style="padding:1.75rem 0.75rem;text-align:center;color:var(--ink-muted);font-size:0.88rem;">
+              No active downloads right now. When you download a file, its progress and automatic integrity check will appear here.
             </div>`
           : jobs
               .map((job) => {
@@ -64,7 +63,7 @@ export function renderDownloadDrawer(container, jobs, isOpen, manager) {
                     <div class="dl-job-top">
                       <div>
                         <div class="dl-job-name">${escapeHtml(job.filename)}</div>
-                        <div class="font-mono" style="font-size:0.71rem;color:var(--ink-muted);">
+                        <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.1rem;">
                           ${escapeHtml(job.statusMessage)}
                         </div>
                       </div>
@@ -92,25 +91,25 @@ export function renderDownloadDrawer(container, jobs, isOpen, manager) {
                     </div>
 
                     <div class="dl-metrics">
-                      <span>${formatBytes(job.loadedBytes)} / ${formatBytes(job.totalBytes)} (${pct}%)</span>
+                      <span>${formatBytes(job.loadedBytes)} of ${formatBytes(job.totalBytes)} (${pct}%)</span>
                       <span>
                         ${
                           isRunning
                             ? `${formatSpeed(job.speedBytesPerSec)} · ${formatEta(job.etaSeconds)}`
                             : job.status === 'completed'
-                              ? `SHA-256 ${shortHash(job.verifiedSha256, 10, 6)}`
-                              : job.status.toUpperCase()
+                              ? `Verified (${shortHash(job.verifiedSha256, 8, 6)})`
+                              : job.status
                         }
                       </span>
                     </div>
 
                     ${
                       job.chunks.length > 0
-                        ? `<div class="dl-chunk-strip" aria-label="Chunk verification status">
+                        ? `<div class="dl-chunk-strip" aria-label="File parts progress">
                             ${job.chunks
                               .map(
                                 (c) =>
-                                  `<span class="dl-chunk-pill ${c.status}" title="Part ${c.index + 1}: ${c.status}">P${c.index + 1}${c.status === 'verified' ? ' ✓' : ''}</span>`
+                                  `<span class="dl-chunk-pill ${c.status}" title="Part ${c.index + 1}: ${c.status}">Part ${c.index + 1}${c.status === 'verified' ? ' ✓' : ''}</span>`
                               )
                               .join('')}
                           </div>`
@@ -126,7 +125,7 @@ export function renderDownloadDrawer(container, jobs, isOpen, manager) {
                     ${
                       job.fallbackCommand
                         ? `<div class="dl-fallback-box">
-                            <strong>CLI / Terminal Download & Verification:</strong>
+                            <strong>Download using terminal instead:</strong>
                             <pre>${escapeHtml(job.fallbackCommand)}</pre>
                           </div>`
                         : ''

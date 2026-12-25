@@ -1,44 +1,4 @@
 {
   "schemaVersion": 1,
-  "collections": [
-    {
-      "id": "offline-field-kit",
-      "code": "COL-01",
-      "title": "Offline Field & Cartography Kit",
-      "subtitle": "Self-contained navigation software, topographic reference guides, and vector maps built to operate without network access.",
-      "curator": "Kardiv Editorial Board",
-      "updatedAt": "2026-12-18T12:00:00Z",
-      "itemIds": [
-        "linotype-atlas-apk",
-        "fieldguide-open-cartography",
-        "orbital-telemetry-corpus"
-      ]
-    },
-    {
-      "id": "reproducible-systems",
-      "code": "COL-02",
-      "title": "Reproducible Systems & Distributions",
-      "subtitle": "Verifiable operating system images, systems architecture coursework, and deterministic desktop toolkits.",
-      "curator": "Kardiv Systems Working Group",
-      "updatedAt": "2026-12-20T09:30:00Z",
-      "itemIds": [
-        "alpine-workstation-iso",
-        "unix-systems-primer",
-        "solstice-audio-toolkit"
-      ]
-    },
-    {
-      "id": "open-press-craft",
-      "code": "COL-03",
-      "title": "Open Press, Typography & Interactive Craft",
-      "subtitle": "High-craft type specimens, printmaking field guides, and open authoring kits for creators and archivists.",
-      "curator": "Kardiv Design Desk",
-      "updatedAt": "2026-12-14T16:15:00Z",
-      "itemIds": [
-        "nordic-grotesk-specimen",
-        "fieldguide-open-cartography",
-        "raster-workbench-modkit"
-      ]
-    }
-  ]
+  "collections": []
 }

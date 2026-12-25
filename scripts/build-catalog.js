@@ -2,16 +2,14 @@
 /**
  * Kardiv Static Catalog Builder (runs locally and inside GitHub Actions).
  *
- * Responsibilities:
- * 1. Validates taxonomy.json, collections.json, and every item under catalog/items/.
- * 2. Rejects duplicate IDs, invalid taxonomy/tag refs, unsafe filenames, or malformed manifests.
- * 3. Validates Markdown files exist and contain no disallowed raw script tags.
- * 4. Emits optimized static artifacts under web/public/data/:
- *    - catalog.json          (lightweight listing payload — excludes full Markdown bodies)
- *    - search-index.json     (compact client-side search index)
- *    - items/<id>.json       (full per-item document loaded on demand)
- *    - config.json           (safe public config subset, zero credentials)
- * 5. Emits web/public/sitemap.xml and web/public/feed.xml (Atom 1.0).
+ * Validates taxonomy.json, collections.json, and all items under catalog/items/
+ * (supporting 0 items cleanly for a fresh archive), and emits:
+ *   - web/public/data/catalog.json
+ *   - web/public/data/search-index.json
+ *   - web/public/data/items/<id>.json
+ *   - web/public/data/config.json (public read-only config, zero tokens)
+ *   - web/public/sitemap.xml
+ *   - web/public/feed.xml (Atom 1.0)
  */
 
 import fsp from 'node:fs/promises';
@@ -25,10 +23,6 @@ import {
 } from '../packages/shared/index.js';
 
 const ROOT = process.cwd();
-const CATALOG_DIR = path.join(ROOT, 'catalog');
-const ITEMS_DIR = path.join(CATALOG_DIR, 'items');
-const PUBLIC_DIR = path.join(ROOT, 'web', 'public');
-const DATA_OUT_DIR = path.join(PUBLIC_DIR, 'data');
 
 function xmlEscape(str) {
   return String(str ?? '')
@@ -40,14 +34,12 @@ function xmlEscape(str) {
 }
 
 function validateMarkdownSafety(md, label) {
-  const warnings = [];
   if (/<script\b/i.test(md)) {
     throw new Error(`${label} contains a raw <script> tag, which is forbidden.`);
   }
   if (/javascript:/i.test(md)) {
     throw new Error(`${label} contains a disallowed javascript: URL scheme.`);
   }
-  return warnings;
 }
 
 export async function buildCatalog(cwd = ROOT) {
@@ -59,25 +51,21 @@ export async function buildCatalog(cwd = ROOT) {
     await fsp.readFile(path.join(cwd, 'catalog', 'collections.json'), 'utf8')
   );
 
-  // Optional live fixture digests to hydrate demo split/direct entries with exact cryptographic digests
-  let fixtureDigests = null;
+  const itemsRoot = path.join(cwd, 'catalog', 'items');
+  let itemFolders = [];
   try {
-    fixtureDigests = JSON.parse(
-      await fsp.readFile(path.join(cwd, 'web', 'public', 'demo-assets', 'fixture-digests.json'), 'utf8')
-    );
-  } catch {
-    fixtureDigests = null;
+    itemFolders = (await fsp.readdir(itemsRoot, { withFileTypes: true }))
+      .filter((d) => d.isDirectory())
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
   }
-
-  const itemFolders = (await fsp.readdir(path.join(cwd, 'catalog', 'items'), { withFileTypes: true }))
-    .filter((d) => d.isDirectory())
-    .sort((a, b) => a.name.localeCompare(b.name));
 
   const seenIds = new Set();
   const fullItems = [];
 
   for (const folder of itemFolders) {
-    const dir = path.join(cwd, 'catalog', 'items', folder.name);
+    const dir = path.join(itemsRoot, folder.name);
     const meta = JSON.parse(await fsp.readFile(path.join(dir, 'metadata.json'), 'utf8'));
 
     if (meta.id !== folder.name) {
@@ -87,24 +75,6 @@ export async function buildCatalog(cwd = ROOT) {
       throw new Error(`Duplicate content ID "${meta.id}".`);
     }
     seenIds.add(meta.id);
-
-    // Hydrate local live fixture hashes if item references the generated fixture
-    if (fixtureDigests) {
-      for (const file of meta.files) {
-        if (file.useDemoFixture === 'split') {
-          file.filename = fixtureDigests.split.filename;
-          file.size = fixtureDigests.split.size;
-          file.sha256 = fixtureDigests.split.sha256;
-          file.manifestUrl = fixtureDigests.split.manifestUrl;
-          file.manifest = fixtureDigests.split.manifest;
-        } else if (file.useDemoFixture === 'direct') {
-          file.filename = fixtureDigests.direct.filename;
-          file.size = fixtureDigests.direct.size;
-          file.sha256 = fixtureDigests.direct.sha256;
-          file.downloadUrl = fixtureDigests.direct.downloadUrl;
-        }
-      }
-    }
 
     const validation = validateContentItem(meta, taxonomy, config);
     if (!validation.valid) {
@@ -120,8 +90,7 @@ export async function buildCatalog(cwd = ROOT) {
       }
     }
 
-    const readmePath = path.join(dir, 'README.md');
-    const descriptionMarkdown = await fsp.readFile(readmePath, 'utf8');
+    const descriptionMarkdown = await fsp.readFile(path.join(dir, 'README.md'), 'utf8');
     validateMarkdownSafety(descriptionMarkdown, `${meta.id}/README.md`);
 
     let changelogMarkdown = '';
@@ -145,16 +114,14 @@ export async function buildCatalog(cwd = ROOT) {
     });
   }
 
-  // Validate collections refer only to real items
-  for (const col of collectionsDoc.collections) {
-    for (const refId of col.itemIds) {
+  for (const col of collectionsDoc.collections || []) {
+    for (const refId of col.itemIds || []) {
       if (!seenIds.has(refId)) {
         throw new Error(`Collection "${col.id}" references unknown item "${refId}".`);
       }
     }
   }
 
-  // Validate relatedIds if present
   for (const item of fullItems) {
     for (const relId of item.relatedIds || []) {
       if (!seenIds.has(relId)) {
@@ -163,10 +130,8 @@ export async function buildCatalog(cwd = ROOT) {
     }
   }
 
-  // Sort items newest updated first by default
   fullItems.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 
-  // Build tag frequency index
   const tagCounts = new Map();
   for (const item of fullItems) {
     for (const tag of item.tags) {
@@ -177,16 +142,13 @@ export async function buildCatalog(cwd = ROOT) {
     .map(([id, count]) => ({ id, count }))
     .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
 
-  // Build category counts
   const categoriesWithCounts = taxonomy.categories.map((cat) => ({
     ...cat,
     itemCount: fullItems.filter((item) => item.categories.includes(cat.id)).length,
   }));
 
-  // Lightweight catalog cards (omits long markdown & full chunk lists)
   const catalogSummaries = fullItems.map((item) => ({
     id: item.id,
-    accessionCode: item.accessionCode || null,
     name: item.name,
     summary: item.summary,
     publisher: item.publisher,
@@ -208,7 +170,6 @@ export async function buildCatalog(cwd = ROOT) {
     filenames: item.files.map((f) => f.filename),
   }));
 
-  // Compact client-side search index
   const searchIndex = fullItems.map((item) => ({
     id: item.id,
     name: item.name,
@@ -226,6 +187,7 @@ export async function buildCatalog(cwd = ROOT) {
 
   const dataOutDir = path.join(cwd, 'web', 'public', 'data');
   const itemsOutDir = path.join(dataOutDir, 'items');
+  await fsp.rm(itemsOutDir, { recursive: true, force: true });
   await fsp.mkdir(itemsOutDir, { recursive: true });
 
   const generatedAt = new Date().toISOString();
@@ -238,7 +200,7 @@ export async function buildCatalog(cwd = ROOT) {
         generatedAt,
         itemCount: catalogSummaries.length,
         categories: categoriesWithCounts,
-        collections: collectionsDoc.collections,
+        collections: collectionsDoc.collections || [],
         tags,
         items: catalogSummaries,
       },
@@ -256,7 +218,6 @@ export async function buildCatalog(cwd = ROOT) {
     })
   );
 
-  // Public read-only configuration subset (never exposes tokens or private workflow internals)
   await fsp.writeFile(
     path.join(dataOutDir, 'config.json'),
     JSON.stringify(
@@ -286,7 +247,6 @@ export async function buildCatalog(cwd = ROOT) {
     await fsp.writeFile(path.join(itemsOutDir, `${item.id}.json`), JSON.stringify(item, null, 2));
   }
 
-  // Generate sitemap.xml
   const baseUrl = config.repository.siteBaseUrl.replace(/\/+$/, '');
   const staticRoutes = [
     '/',
@@ -330,7 +290,6 @@ ${itemRoutes
 `;
   await fsp.writeFile(path.join(cwd, 'web', 'public', 'sitemap.xml'), sitemapXml, 'utf8');
 
-  // Generate Atom 1.0 feed.xml
   const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${xmlEscape(config.brand.name)} — Digital Archive</title>
@@ -359,7 +318,7 @@ ${fullItems
   return {
     itemCount: fullItems.length,
     categoryCount: categoriesWithCounts.length,
-    collectionCount: collectionsDoc.collections.length,
+    collectionCount: (collectionsDoc.collections || []).length,
     tagCount: tags.length,
   };
 }

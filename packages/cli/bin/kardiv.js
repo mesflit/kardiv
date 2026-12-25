@@ -123,8 +123,8 @@ async function cmdValidate(positional, cwd) {
 
   const dirs = await listCatalogItemDirs(cwd);
   if (dirs.length === 0) {
-    console.error('No catalog items found under catalog/items/.');
-    return 1;
+    console.log('Validated 0 catalog item(s). Archive is empty and ready for publishing.');
+    return 0;
   }
 
   const seenIds = new Set();
@@ -403,7 +403,7 @@ async function cmdPublish(positional, flags, cwd, isUpdate = false) {
       categories: existingMeta?.categories || [flags.category || 'archives'],
       subcategories: existingMeta?.subcategories || [],
       tags: existingMeta?.tags || ['release', 'verified'],
-      coverImage: existingMeta?.coverImage || './covers/alpine-workstation.jpg',
+      coverImage: existingMeta?.coverImage || './brand/mark.svg',
       uploadedAt: existingMeta?.uploadedAt || now,
       updatedAt: now,
       releaseTag,

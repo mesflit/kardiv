@@ -1,39 +1,39 @@
-/* Editorial Markdown Documentation Styling */
+/* Clean Modern Markdown Documentation Styling */
 
 .prose {
   font-size: 0.96rem;
   line-height: 1.72;
   color: var(--ink);
-  max-width: 74ch;
+  max-width: 72ch;
 }
 
 .prose h1,
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-family: var(--font-serif);
   color: var(--ink);
-  margin-top: 2rem;
-  margin-bottom: 0.7rem;
+  margin-top: 1.85rem;
+  margin-bottom: 0.65rem;
 }
 
 .prose h2 {
-  font-size: 1.45rem;
-  padding-bottom: 0.35rem;
+  font-size: 1.32rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border);
 }
 
 .prose h3 {
-  font-size: 1.18rem;
+  font-size: 1.08rem;
 }
 
 .prose p {
-  margin: 0 0 1.05rem;
+  margin: 0 0 1rem;
   color: var(--ink-secondary);
 }
 
 .prose a {
   color: var(--accent);
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -45,8 +45,8 @@
 
 .prose ul,
 .prose ol {
-  margin: 0 0 1.1rem;
-  padding-left: 1.4rem;
+  margin: 0 0 1.05rem;
+  padding-left: 1.35rem;
   color: var(--ink-secondary);
 }
 
@@ -56,14 +56,15 @@
 
 .prose input[type='checkbox'] {
   margin-right: 0.45rem;
-  accent-color: var(--verified);
+  accent-color: var(--accent);
 }
 
 .prose blockquote {
   margin: 1.25rem 0;
-  padding: 0.85rem 1.15rem;
+  padding: 0.9rem 1.15rem;
   border-left: 3px solid var(--accent);
-  background: var(--surface-subtle);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--ink-secondary);
 }
 
@@ -75,20 +76,19 @@
   font-family: var(--font-mono);
   font-size: 0.84em;
   background: var(--surface-subtle);
-  padding: 0.12rem 0.35rem;
-  border-radius: var(--radius-xs);
+  padding: 0.14rem 0.4rem;
+  border-radius: 5px;
   color: var(--ink);
 }
 
 .prose pre {
-  margin: 1.25rem 0;
+  margin: 1.2rem 0;
   padding: 1rem 1.15rem;
-  background: #1b1a18;
-  color: #f2efe9;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-md);
   overflow-x: auto;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 
@@ -102,60 +102,59 @@
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.35rem 0;
-  font-size: 0.87rem;
+  margin: 1.25rem 0;
+  font-size: 0.88rem;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .prose th,
 .prose td {
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   text-align: left;
 }
 
 .prose th {
   background: var(--surface-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .prose hr {
   border: 0;
   border-top: 1px solid var(--border);
-  margin: 2rem 0;
+  margin: 1.85rem 0;
 }
 
 .prose img {
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
-  margin: 1.25rem 0;
+  margin: 1.2rem 0;
 }
 
-/* Minimal high-contrast highlight.js syntax colors tuned for archival dark code blocks */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-built_in {
-  color: #f08a6b;
+  color: #5eead4;
 }
 .hljs-string,
 .hljs-attr {
-  color: #82cca8;
+  color: #86efac;
 }
 .hljs-comment {
-  color: #8f8a80;
+  color: #94a3b8;
   font-style: italic;
 }
 .hljs-number,
 .hljs-literal {
-  color: #e6ba6c;
+  color: #fcd34d;
 }
 .hljs-title,
 .hljs-function {
-  color: #f2efe9;
+  color: #f8fafc;
   font-weight: 600;
 }

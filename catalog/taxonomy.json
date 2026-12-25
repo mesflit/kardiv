@@ -3,83 +3,75 @@
   "categories": [
     {
       "id": "applications",
-      "code": "CAT-01",
-      "name": "Applications",
-      "shortDescription": "Cross-platform desktop software, studio utilities, and standalone tools.",
+      "name": "Apps & Software",
+      "shortDescription": "Desktop programs, utilities, and everyday tools.",
       "subcategories": [
-        { "id": "audio-production", "name": "Audio & DSP" },
+        { "id": "desktop-apps", "name": "Desktop Apps" },
         { "id": "windows-utilities", "name": "Windows Utilities" },
-        { "id": "development-tools", "name": "Development Tools" }
+        { "id": "development-tools", "name": "Developer Tools" }
+      ]
+    },
+    {
+      "id": "games-mods",
+      "name": "Games & Mods",
+      "shortDescription": "Indie games, mod packs, shaders, and authoring kits.",
+      "subcategories": [
+        { "id": "games", "name": "Games" },
+        { "id": "mods", "name": "Mods & Packs" }
+      ]
+    },
+    {
+      "id": "android-resources",
+      "name": "Android",
+      "shortDescription": "APK releases, mobile tools, and multi-architecture builds.",
+      "subcategories": [
+        { "id": "apps", "name": "Android Apps" },
+        { "id": "utilities", "name": "System Utilities" }
       ]
     },
     {
       "id": "operating-systems",
-      "code": "CAT-02",
       "name": "Operating Systems",
-      "shortDescription": "Reproducible Linux distributions, bootable images, and system recovery media.",
+      "shortDescription": "Linux distributions, live ISOs, and recovery images.",
       "subcategories": [
         { "id": "linux-distributions", "name": "Linux Distributions" },
         { "id": "live-images", "name": "Live & Recovery Media" }
       ]
     },
     {
-      "id": "android-resources",
-      "code": "CAT-03",
-      "name": "Android Resources",
-      "shortDescription": "Multi-ABI APK distributions, offline mobile utilities, and signed builds.",
-      "subcategories": [
-        { "id": "offline-navigation", "name": "Offline Field & Maps" },
-        { "id": "system-utilities", "name": "Mobile Utilities" }
-      ]
-    },
-    {
       "id": "books-documents",
-      "code": "CAT-04",
-      "name": "Books & Documents",
-      "shortDescription": "Open-access monographs, technical handbooks, e-books, and archival PDFs.",
+      "name": "Books & Guides",
+      "shortDescription": "E-books, PDF manuals, and readable documentation.",
       "subcategories": [
         { "id": "ebooks", "name": "E-books (EPUB / PDF)" },
-        { "id": "documentation", "name": "Reference Manuals" }
-      ]
-    },
-    {
-      "id": "datasets",
-      "code": "CAT-05",
-      "name": "Datasets & Corpora",
-      "shortDescription": "Scientific telemetry archives, open geospatial sets, and split-chunk corpora.",
-      "subcategories": [
-        { "id": "scientific-telemetry", "name": "Scientific Telemetry" },
-        { "id": "geospatial", "name": "Geospatial & GIS" }
+        { "id": "documentation", "name": "Manuals & Guides" }
       ]
     },
     {
       "id": "design-typography",
-      "code": "CAT-06",
-      "name": "Design & Typography",
-      "shortDescription": "Open-licensed typefaces, specimens, templates, and editorial visual assets.",
+      "name": "Design & Fonts",
+      "shortDescription": "Typefaces, templates, themes, icons, and wallpapers.",
       "subcategories": [
-        { "id": "fonts", "name": "Fonts & Type Families" },
-        { "id": "templates", "name": "Editorial Templates" }
+        { "id": "fonts", "name": "Fonts" },
+        { "id": "templates", "name": "Templates & Themes" }
       ]
     },
     {
-      "id": "games-mods",
-      "code": "CAT-07",
-      "name": "Games & Mods",
-      "shortDescription": "Independent FOSS games, shader modkits, level editors, and total conversions.",
+      "id": "media-audio",
+      "name": "Audio & Video",
+      "shortDescription": "Sound libraries, lossless audio, and open video releases.",
       "subcategories": [
-        { "id": "mods", "name": "Mods & Shader Packs" },
-        { "id": "game-sdks", "name": "SDKs & Authoring Kits" }
+        { "id": "audio", "name": "Audio & Music" },
+        { "id": "video", "name": "Video" }
       ]
     },
     {
-      "id": "educational-resources",
-      "code": "CAT-08",
-      "name": "Educational Resources",
-      "shortDescription": "Open courseware, lab archives, reproducible curricula, and study guides.",
+      "id": "datasets",
+      "name": "Datasets & Archives",
+      "shortDescription": "Large datasets, research corpora, and general file archives.",
       "subcategories": [
-        { "id": "systems-engineering", "name": "Systems Engineering" },
-        { "id": "cartography-studies", "name": "Cartography & Spatial" }
+        { "id": "datasets", "name": "Open Datasets" },
+        { "id": "archives", "name": "General Archives" }
       ]
     }
   ]

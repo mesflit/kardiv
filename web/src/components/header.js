@@ -1,6 +1,5 @@
 /**
- * Persistent site header with navigation, instant search suggestions, theme toggle,
- * and active download tray counter.
+ * Clean, modern site header with prominent search, simple navigation, theme toggle, and downloads button.
  */
 
 import { escapeHtml, formatBytes } from '../../../packages/shared/index.js';
@@ -9,12 +8,10 @@ import { navigate } from '../lib/router.js';
 import { searchDocuments } from '../lib/search-engine.js';
 
 const NAV_ITEMS = [
-  { href: '#/browse', label: 'Browse', match: '/browse' },
+  { href: '#/browse', label: 'Explore', match: '/browse' },
   { href: '#/categories', label: 'Categories', match: '/categories' },
   { href: '#/collections', label: 'Collections', match: '/collections' },
-  { href: '#/tags', label: 'Tags', match: '/tags' },
-  { href: '#/recent', label: 'Recent', match: '/recent' },
-  { href: '#/docs', label: 'Docs', match: '/docs' },
+  { href: '#/docs', label: 'How It Works', match: '/docs' },
 ];
 
 export function renderHeader({ currentPath, theme, activeDownloadCount }) {
@@ -22,10 +19,22 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
     <header class="site-header">
       <div class="container header-inner">
         <a href="#/" class="brand-link" aria-label="Kardiv Home">
-          <img src="./brand/mark.svg" alt="" width="30" height="30" />
+          <img src="./brand/mark.svg" alt="" width="32" height="32" />
           <span class="brand-wordmark">Kardiv</span>
-          <span class="brand-edition">ARCHIVE</span>
         </a>
+
+        <div class="header-search-wrap">
+          <span class="header-search-icon">${icon('search', 16)}</span>
+          <label for="header-search-input" class="sr-only">Search files and apps</label>
+          <input
+            id="header-search-input"
+            type="search"
+            class="header-search-input"
+            placeholder="Search apps, books, tools, files…"
+            autocomplete="off"
+          />
+          <div id="header-search-suggestions" class="search-suggestions" hidden></div>
+        </div>
 
         <nav class="primary-nav" aria-label="Primary navigation">
           ${NAV_ITEMS.map((item) => {
@@ -37,38 +46,24 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
           }).join('')}
         </nav>
 
-        <div class="header-search-wrap">
-          <span class="header-search-icon">${icon('search', 15)}</span>
-          <label for="header-search-input" class="sr-only">Search catalog</label>
-          <input
-            id="header-search-input"
-            type="search"
-            class="header-search-input"
-            placeholder="Search editions, tags, files…"
-            autocomplete="off"
-          />
-          <span class="header-search-kbd" aria-hidden="true">/</span>
-          <div id="header-search-suggestions" class="search-suggestions" hidden></div>
-        </div>
-
         <div class="header-actions">
           <button
             type="button"
             id="downloads-toggle-btn"
             class="icon-btn"
-            aria-label="Open download manager"
-            title="Downloads & Verification"
+            aria-label="Open downloads"
+            title="Downloads"
           >
             ${icon('download', 16)}
-            <span id="downloads-count-label" class="font-mono">${activeDownloadCount > 0 ? activeDownloadCount : ''}</span>
+            <span id="downloads-count-label">${activeDownloadCount > 0 ? activeDownloadCount : ''}</span>
           </button>
 
           <button
             type="button"
             id="theme-toggle-btn"
             class="icon-btn"
-            aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} theme"
-            title="Toggle light / dark theme"
+            aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"
+            title="Switch theme"
           >
             ${theme === 'dark' ? icon('sun', 16) : icon('moon', 16)}
           </button>
@@ -77,7 +72,7 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
             type="button"
             id="mobile-menu-btn"
             class="icon-btn mobile-menu-btn"
-            aria-label="Toggle navigation menu"
+            aria-label="Toggle menu"
             aria-expanded="false"
           >
             ${icon('menu', 18)}
@@ -92,7 +87,7 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
             id="mobile-search-input"
             type="search"
             class="filter-input"
-            placeholder="Search editions, tags, filenames…"
+            placeholder="Search apps, books, files…"
           />
           <button type="submit" class="btn btn-primary btn-sm">Search</button>
         </form>
@@ -100,8 +95,10 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
           ${NAV_ITEMS.map(
             (item) => `<a href="${item.href}" class="nav-link">${item.label}</a>`
           ).join('')}
+          <a href="#/tags" class="nav-link">Tags</a>
+          <a href="#/recent" class="nav-link">Recent</a>
           <a href="#/about" class="nav-link">About</a>
-          <a href="#/security" class="nav-link">Security</a>
+          <a href="#/security" class="nav-link">Safety</a>
         </div>
       </div>
     </header>
@@ -109,11 +106,8 @@ export function renderHeader({ currentPath, theme, activeDownloadCount }) {
 }
 
 export function bindHeaderEvents({ searchDocumentsList, onToggleTheme, onToggleDownloads }) {
-  const themeBtn = document.getElementById('theme-toggle-btn');
-  if (themeBtn) themeBtn.addEventListener('click', onToggleTheme);
-
-  const dlBtn = document.getElementById('downloads-toggle-btn');
-  if (dlBtn) dlBtn.addEventListener('click', onToggleDownloads);
+  document.getElementById('theme-toggle-btn')?.addEventListener('click', onToggleTheme);
+  document.getElementById('downloads-toggle-btn')?.addEventListener('click', onToggleDownloads);
 
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
@@ -124,15 +118,12 @@ export function bindHeaderEvents({ searchDocumentsList, onToggleTheme, onToggleD
     });
   }
 
-  const mobileForm = document.getElementById('mobile-search-form');
-  if (mobileForm) {
-    mobileForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = document.getElementById('mobile-search-input')?.value.trim() || '';
-      if (mobileDrawer) mobileDrawer.classList.remove('open');
-      navigate(`#/search?q=${encodeURIComponent(val)}`);
-    });
-  }
+  document.getElementById('mobile-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('mobile-search-input')?.value.trim() || '';
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    navigate(`#/search?q=${encodeURIComponent(val)}`);
+  });
 
   const input = document.getElementById('header-search-input');
   const box = document.getElementById('header-search-suggestions');
@@ -150,7 +141,7 @@ export function bindHeaderEvents({ searchDocumentsList, onToggleTheme, onToggleD
       }
       const hits = searchDocuments(searchDocumentsList, q).slice(0, 5);
       if (hits.length === 0) {
-        box.innerHTML = `<div class="suggestion-row"><span class="suggestion-meta">No instant matches for "${escapeHtml(q)}" — press Enter for full search.</span></div>`;
+        box.innerHTML = `<div class="suggestion-row"><span class="suggestion-meta">No results for “${escapeHtml(q)}” yet.</span></div>`;
         box.hidden = false;
         return;
       }
@@ -159,7 +150,7 @@ export function bindHeaderEvents({ searchDocumentsList, onToggleTheme, onToggleD
           ({ doc }) => `
             <a href="#/item/${encodeURIComponent(doc.id)}" class="suggestion-row">
               <span class="suggestion-title">${escapeHtml(doc.name)}</span>
-              <span class="suggestion-meta">${escapeHtml(doc.publisher)} · ${doc.version ? `v${escapeHtml(doc.version)} · ` : ''}${formatBytes(doc.totalSize)}</span>
+              <span class="suggestion-meta">${escapeHtml(doc.publisher)} · ${formatBytes(doc.totalSize)}</span>
             </a>
           `
         )
