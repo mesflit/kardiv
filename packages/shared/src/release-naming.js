@@ -37,7 +37,17 @@ export function buildPhysicalAssetName(fileId, originalFilename) {
     throw new Error(`Invalid fileId: "${fileId}"`);
   }
   const safeOriginal = sanitizeFilename(originalFilename);
-  return `${fileId}__${safeOriginal}`;
+  // GitHub Releases rewrites non-ASCII asset filenames on upload; keep physical names strictly ASCII
+  const dotIdx = safeOriginal.lastIndexOf('.');
+  const rawBase = dotIdx > 0 ? safeOriginal.slice(0, dotIdx) : safeOriginal;
+  const rawExt = dotIdx > 0 ? safeOriginal.slice(dotIdx).replace(/[^A-Za-z0-9.]/g, '') : '';
+  const asciiBase = rawBase
+    .normalize('NFKD')
+    .replace(/[^A-Za-z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 120);
+  const finalPart = `${asciiBase || 'asset'}${rawExt}`;
+  return `${fileId}__${finalPart}`;
 }
 
 export function buildChunkFilename(fileId, originalFilename, index, padWidth = 3) {

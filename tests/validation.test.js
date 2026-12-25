@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_CONFIG,
+  buildPhysicalAssetName,
   inspectArchiveEntries,
   isPrivateOrReservedIp,
   isSafeFilename,
@@ -130,3 +131,10 @@ test('redactSecrets strips GitHub PATs and Bearer headers', () => {
   assert.equal(redacted.includes('ghp_'), false);
   assert.equal(redacted.includes('[REDACTED'), true);
 });
+
+test('buildPhysicalAssetName produces ASCII-safe GitHub asset names for Unicode filenames', () => {
+  assert.equal(isSafeFilename('应用宝.apk'), true);
+  assert.equal(buildPhysicalAssetName('yingyongbao-apk', '应用宝.apk'), 'yingyongbao-apk__asset.apk');
+  assert.equal(buildPhysicalAssetName('atlas-apk', 'Linotype Atlas.apk'), 'atlas-apk__Linotype-Atlas.apk');
+});
+
