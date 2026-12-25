@@ -14,12 +14,12 @@
   "uploadedAt": "2026-01-25T10:00:00Z",
   "updatedAt": "2026-12-22T13:30:00Z",
   "releaseTag": "item/unix-systems-primer/v3.2.0",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Funix-systems-primer%2Fv3.2.0",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Funix-systems-primer%2Fv3.2.0",
   "featured": false,
   "relatedIds": ["alpine-workstation-iso", "orbital-telemetry-corpus"],
   "provenance": {
     "sourceType": "academic-open-courseware",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "kardiv-cli v1.0.0"
   },
   "files": [
@@ -43,7 +43,7 @@
       "mimeType": "application/pdf",
       "sha256": "1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Funix-systems-primer%2Fv3.2.0/unix-primer-handbook-pdf__unix-systems-primer-3.2.0.pdf"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Funix-systems-primer%2Fv3.2.0/unix-primer-handbook-pdf__unix-systems-primer-3.2.0.pdf"
     }
   ]
 }

@@ -14,12 +14,12 @@
   "uploadedAt": "2026-07-08T13:00:00Z",
   "updatedAt": "2026-12-10T10:00:00Z",
   "releaseTag": "item/nordic-grotesk-specimen/v1.3.0",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Fnordic-grotesk-specimen%2Fv1.3.0",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Fnordic-grotesk-specimen%2Fv1.3.0",
   "featured": false,
   "relatedIds": ["fieldguide-open-cartography", "raster-workbench-modkit"],
   "provenance": {
     "sourceType": "foundry-release",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "Fjord Open Foundry"
   },
   "files": [
@@ -31,7 +31,7 @@
       "mimeType": "application/zip",
       "sha256": "7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fnordic-grotesk-specimen%2Fv1.3.0/nordic-fonts-bundle__nordic-grotesk-1.3.0-fonts.zip"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Fnordic-grotesk-specimen%2Fv1.3.0/nordic-fonts-bundle__nordic-grotesk-1.3.0-fonts.zip"
     },
     {
       "fileId": "nordic-specimen-pdf",
@@ -41,7 +41,7 @@
       "mimeType": "application/pdf",
       "sha256": "8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fnordic-grotesk-specimen%2Fv1.3.0/nordic-specimen-pdf__nordic-grotesk-1.3.0-specimen.pdf"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Fnordic-grotesk-specimen%2Fv1.3.0/nordic-specimen-pdf__nordic-grotesk-1.3.0-specimen.pdf"
     }
   ]
 }

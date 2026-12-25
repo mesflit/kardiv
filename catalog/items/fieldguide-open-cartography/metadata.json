@@ -14,12 +14,12 @@
   "uploadedAt": "2026-02-11T09:00:00Z",
   "updatedAt": "2026-12-12T11:15:00Z",
   "releaseTag": "item/fieldguide-open-cartography/v2.1",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Ffieldguide-open-cartography%2Fv2.1",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Ffieldguide-open-cartography%2Fv2.1",
   "featured": false,
   "relatedIds": ["linotype-atlas-apk", "nordic-grotesk-specimen"],
   "provenance": {
     "sourceType": "editorial-press",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "Helvetia Open Press Editorial Desk"
   },
   "files": [
@@ -31,7 +31,7 @@
       "mimeType": "application/pdf",
       "sha256": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-pdf__fieldguide-open-cartography-v2.1.pdf"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-pdf__fieldguide-open-cartography-v2.1.pdf"
     },
     {
       "fileId": "cartography-epub",
@@ -41,7 +41,7 @@
       "mimeType": "application/epub+zip",
       "sha256": "2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-epub__fieldguide-open-cartography-v2.1.epub"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-epub__fieldguide-open-cartography-v2.1.epub"
     },
     {
       "fileId": "cartography-gis-samples",
@@ -51,7 +51,7 @@
       "mimeType": "application/zip",
       "sha256": "3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-gis-samples__fieldguide-cartography-plates-v2.1.zip"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Ffieldguide-open-cartography%2Fv2.1/cartography-gis-samples__fieldguide-cartography-plates-v2.1.zip"
     }
   ]
 }

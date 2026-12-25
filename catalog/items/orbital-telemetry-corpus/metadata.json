@@ -14,12 +14,12 @@
   "uploadedAt": "2026-04-12T10:00:00Z",
   "updatedAt": "2026-12-20T08:00:00Z",
   "releaseTag": "item/orbital-telemetry-corpus/v2026.4",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Forbital-telemetry-corpus%2Fv2026.4",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Forbital-telemetry-corpus%2Fv2026.4",
   "featured": true,
   "relatedIds": ["alpine-workstation-iso", "fieldguide-open-cartography"],
   "provenance": {
     "sourceType": "institutional-deposit",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "kardiv-cli v1.0.0",
     "integrityNote": "SHA-256 digests confirm byte-for-byte integrity across all chunks; they do not certify scientific validity or upstream sensor calibration."
   },
@@ -44,7 +44,7 @@
       "mimeType": "application/zstd",
       "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
       "delivery": "split",
-      "manifestUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.kardiv-manifest.json",
+      "manifestUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.kardiv-manifest.json",
       "manifest": {
         "schemaVersion": 1,
         "fileId": "orbital-telemetry-full",
@@ -62,21 +62,21 @@
             "filename": "orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part000",
             "size": 1932735283,
             "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part000"
+            "url": "https://github.com/mesflit/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part000"
           },
           {
             "index": 1,
             "filename": "orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part001",
             "size": 1932735283,
             "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part001"
+            "url": "https://github.com/mesflit/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part001"
           },
           {
             "index": 2,
             "filename": "orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part002",
             "size": 128849019,
             "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
-            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part002"
+            "url": "https://github.com/mesflit/kardiv/releases/download/item%2Forbital-telemetry-corpus%2Fv2026.4/orbital-telemetry-full__orbital-telemetry-2026-full.tar.zst.part002"
           }
         ]
       }

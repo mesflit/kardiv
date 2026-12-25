@@ -24,12 +24,12 @@
   "uploadedAt": "2026-03-18T11:30:00Z",
   "updatedAt": "2026-12-17T14:20:00Z",
   "releaseTag": "item/linotype-atlas-apk/v2.4.0",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Flinotype-atlas-apk%2Fv2.4.0",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Flinotype-atlas-apk%2Fv2.4.0",
   "featured": true,
   "relatedIds": ["fieldguide-open-cartography", "orbital-telemetry-corpus"],
   "provenance": {
     "sourceType": "signed-apk-release",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "APK Signing Scheme v3",
     "signingKeyFingerprint": "SHA-256: 9E:41:C0:8B:22:7A:D4:11:6F:03:E9:88:12:4C:55:AB:09:FE:17:64:33:A1:8C:7D:20:91:BB:4E:60:1A:5D:3F"
   },
@@ -42,7 +42,7 @@
       "mimeType": "application/vnd.android.package-archive",
       "sha256": "c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-universal-apk__linotype-atlas-2.4.0-universal.apk",
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-universal-apk__linotype-atlas-2.4.0-universal.apk",
       "arch": "universal"
     },
     {
@@ -53,7 +53,7 @@
       "mimeType": "application/vnd.android.package-archive",
       "sha256": "d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-arm64-apk__linotype-atlas-2.4.0-arm64-v8a.apk",
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-arm64-apk__linotype-atlas-2.4.0-arm64-v8a.apk",
       "arch": "arm64-v8a"
     },
     {
@@ -64,7 +64,7 @@
       "mimeType": "application/vnd.android.package-archive",
       "sha256": "e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-x86-64-apk__linotype-atlas-2.4.0-x86_64.apk",
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.4.0/atlas-x86-64-apk__linotype-atlas-2.4.0-x86_64.apk",
       "arch": "x86_64"
     },
     {
@@ -75,7 +75,7 @@
       "mimeType": "application/vnd.android.package-archive",
       "sha256": "f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.3.1/atlas-universal-apk__linotype-atlas-2.3.1-universal.apk",
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Flinotype-atlas-apk%2Fv2.3.1/atlas-universal-apk__linotype-atlas-2.3.1-universal.apk",
       "arch": "universal (legacy)"
     }
   ]

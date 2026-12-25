@@ -20,12 +20,12 @@
   "uploadedAt": "2026-08-19T18:00:00Z",
   "updatedAt": "2026-12-14T16:15:00Z",
   "releaseTag": "item/raster-workbench-modkit/v0.9.4",
-  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Fraster-workbench-modkit%2Fv0.9.4",
+  "releaseUrl": "https://github.com/mesflit/kardiv/releases/tag/item%2Fraster-workbench-modkit%2Fv0.9.4",
   "featured": false,
   "relatedIds": ["nordic-grotesk-specimen", "solstice-audio-toolkit"],
   "provenance": {
     "sourceType": "community-release",
-    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "sourceUrl": "https://github.com/mesflit/kardiv",
     "verifiedBy": "Isometric Guild Maintainers"
   },
   "files": [
@@ -37,7 +37,7 @@
       "mimeType": "application/zip",
       "sha256": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-modpack-zip__raster-workbench-modkit-0.9.4.zip"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-modpack-zip__raster-workbench-modkit-0.9.4.zip"
     },
     {
       "fileId": "raster-sdk-manual",
@@ -47,7 +47,7 @@
       "mimeType": "application/pdf",
       "sha256": "0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e",
       "delivery": "direct",
-      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-sdk-manual__raster-workbench-sdk-0.9.4.pdf"
+      "downloadUrl": "https://github.com/mesflit/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-sdk-manual__raster-workbench-sdk-0.9.4.pdf"
     }
   ]
 }

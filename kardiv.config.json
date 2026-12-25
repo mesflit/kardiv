@@ -7,11 +7,11 @@
     "license": "Apache-2.0"
   },
   "repository": {
-    "owner": "kardiv-archive",
+    "owner": "mesflit",
     "name": "kardiv",
     "branch": "main",
-    "siteBaseUrl": "https://kardiv-archive.github.io/kardiv",
-    "issueReportUrl": "https://github.com/kardiv-archive/kardiv/issues/new?template=report-suspicious-file.yml"
+    "siteBaseUrl": "https://mesflit.github.io/kardiv",
+    "issueReportUrl": "https://github.com/mesflit/kardiv/issues/new?template=report-suspicious-file.yml"
   },
   "limits": {
     "githubMaxAssetBytes": 2147483648,
