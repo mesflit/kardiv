@@ -1,0 +1,53 @@
+{
+  "id": "raster-workbench-modkit",
+  "accessionCode": "KDV-2026-007",
+  "name": "Raster Workbench — Isometric Modkit & Shaders",
+  "summary": "Modular open-source isometric terrain editor, dither-stipple GLSL shader pack, and total conversion authoring SDK for independent pixel-art strategy titles.",
+  "publisher": "Isometric Guild",
+  "version": "0.9.4",
+  "license": "MIT",
+  "contentType": "mod",
+  "categories": ["games-mods", "applications"],
+  "subcategories": ["mods", "game-sdks"],
+  "tags": ["mods", "shaders", "glsl", "isometric", "gamedev", "sdk"],
+  "coverImage": "./covers/raster-modkit.jpg",
+  "screenshots": [
+    {
+      "url": "./covers/raster-modkit.jpg",
+      "caption": "Risograph dither-stipple isometric elevation shading pass"
+    }
+  ],
+  "uploadedAt": "2026-08-19T18:00:00Z",
+  "updatedAt": "2026-12-14T16:15:00Z",
+  "releaseTag": "item/raster-workbench-modkit/v0.9.4",
+  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Fraster-workbench-modkit%2Fv0.9.4",
+  "featured": false,
+  "relatedIds": ["nordic-grotesk-specimen", "solstice-audio-toolkit"],
+  "provenance": {
+    "sourceType": "community-release",
+    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "verifiedBy": "Isometric Guild Maintainers"
+  },
+  "files": [
+    {
+      "fileId": "raster-modpack-zip",
+      "label": "Isometric Tile & GLSL Dither Shader Pack (ZIP)",
+      "filename": "raster-workbench-modkit-0.9.4.zip",
+      "size": 34603008,
+      "mimeType": "application/zip",
+      "sha256": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-modpack-zip__raster-workbench-modkit-0.9.4.zip"
+    },
+    {
+      "fileId": "raster-sdk-manual",
+      "label": "Shader Pipeline & Tile Atlas Specification (PDF)",
+      "filename": "raster-workbench-sdk-0.9.4.pdf",
+      "size": 5242880,
+      "mimeType": "application/pdf",
+      "sha256": "0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fraster-workbench-modkit%2Fv0.9.4/raster-sdk-manual__raster-workbench-sdk-0.9.4.pdf"
+    }
+  ]
+}

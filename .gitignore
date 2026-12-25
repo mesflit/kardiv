@@ -1,0 +1,13 @@
+node_modules/
+dist/
+web/dist/
+web/public/data/
+web/public/demo-assets/
+web/public/feed.xml
+web/public/sitemap.xml
+.kardiv-tmp/
+*.log
+.DS_Store
+.env
+.env.*
+coverage/

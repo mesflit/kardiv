@@ -1,0 +1,49 @@
+{
+  "id": "unix-systems-primer",
+  "accessionCode": "KDV-2026-008",
+  "name": "Unix Systems Architecture Primer (3rd Ed.)",
+  "summary": "Complete open-curriculum systems textbook, kernel-to-userspace lab worksheets, and verified reference archive with a live testable direct-download lab bundle.",
+  "publisher": "Open Systems Curriculum Project",
+  "version": "3.2.0",
+  "license": "CC-BY-4.0",
+  "contentType": "courseware",
+  "categories": ["educational-resources", "books-documents"],
+  "subcategories": ["systems-engineering", "documentation"],
+  "tags": ["unix", "systems", "curriculum", "linux", "textbook", "verified-demo"],
+  "coverImage": "./covers/unix-primer.jpg",
+  "uploadedAt": "2026-01-25T10:00:00Z",
+  "updatedAt": "2026-12-22T13:30:00Z",
+  "releaseTag": "item/unix-systems-primer/v3.2.0",
+  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Funix-systems-primer%2Fv3.2.0",
+  "featured": false,
+  "relatedIds": ["alpine-workstation-iso", "orbital-telemetry-corpus"],
+  "provenance": {
+    "sourceType": "academic-open-courseware",
+    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "verifiedBy": "kardiv-cli v1.0.0"
+  },
+  "files": [
+    {
+      "fileId": "unix-primer-live-labs",
+      "label": "Lab Companion Bundle — Live Verified Direct Download (128 KiB)",
+      "filename": "unix-systems-primer-labs-v3.2.txt",
+      "size": 131072,
+      "mimeType": "text/plain",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "delivery": "direct",
+      "useDemoFixture": "direct",
+      "downloadUrl": "./demo-assets/unix-systems-primer-labs-v3.2.txt",
+      "notes": "Live single-asset verified download served locally for instant SHA-256 browser verification."
+    },
+    {
+      "fileId": "unix-primer-handbook-pdf",
+      "label": "Complete Systems Architecture Handbook (PDF · 512 Pages)",
+      "filename": "unix-systems-primer-3.2.0.pdf",
+      "size": 24117248,
+      "mimeType": "application/pdf",
+      "sha256": "1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Funix-systems-primer%2Fv3.2.0/unix-primer-handbook-pdf__unix-systems-primer-3.2.0.pdf"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: Submit Archival Edition
+description: Propose a new open-licensed digital work, software release, dataset, or publication for inclusion in Kardiv.
+title: '[Submission] '
+labels: ['submission']
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Edition Name & Version
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Open-Source / Open-Access License (SPDX)
+      placeholder: e.g. MIT, Apache-2.0, GPL-3.0-or-later, CC-BY-4.0
+    validations:
+      required: true
+  - type: input
+    id: upstream_url
+    attributes:
+      label: Official Upstream Source URL
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Provenance, Checksums & Category Notes
+    validations:
+      required: true

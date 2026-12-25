@@ -1,0 +1,93 @@
+{
+  "id": "alpine-workstation-iso",
+  "accessionCode": "KDV-2026-002",
+  "name": "Alpine Workstation LTS (24.12)",
+  "summary": "Minimal, musl-based reproducible Linux workstation image featuring hardened kernel defaults, offline package mirrors, and split-chunk ISO delivery.",
+  "publisher": "Alpine Workstation Community",
+  "version": "24.12.1",
+  "license": "MIT",
+  "contentType": "operating-system",
+  "categories": ["operating-systems"],
+  "subcategories": ["linux-distributions", "live-images"],
+  "tags": ["linux", "iso", "musl", "reproducible", "x86-64", "arm64", "split-archive"],
+  "coverImage": "./covers/alpine-workstation.jpg",
+  "uploadedAt": "2026-06-04T14:00:00Z",
+  "updatedAt": "2026-12-19T17:45:00Z",
+  "releaseTag": "item/alpine-workstation-iso/v24.12.1",
+  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Falpine-workstation-iso%2Fv24.12.1",
+  "featured": true,
+  "relatedIds": ["unix-systems-primer", "solstice-audio-toolkit"],
+  "provenance": {
+    "sourceType": "reproducible-build",
+    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "verifiedBy": "GitHub Actions Attestation",
+    "integrityNote": "Always verify both the SHA-256 digest and upstream maintainer OpenPGP signature before flashing bootable media."
+  },
+  "files": [
+    {
+      "fileId": "workstation-x86-64-iso",
+      "label": "Workstation Full Offline ISO (x86_64 · 3.92 GiB · 3 Chunks)",
+      "filename": "alpine-workstation-24.12.1-x86_64.iso",
+      "size": 4209067950,
+      "mimeType": "application/x-iso9660-image",
+      "sha256": "4f8e9d2c1b0a7e6f5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a1908f7e6",
+      "delivery": "split",
+      "manifestUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.kardiv-manifest.json",
+      "manifest": {
+        "schemaVersion": 1,
+        "fileId": "workstation-x86-64-iso",
+        "contentId": "alpine-workstation-iso",
+        "filename": "alpine-workstation-24.12.1-x86_64.iso",
+        "originalSize": 4209067950,
+        "sha256": "4f8e9d2c1b0a7e6f5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a1908f7e6",
+        "chunkSize": 1932735283,
+        "chunkCount": 3,
+        "createdAt": "2026-12-19T17:45:00Z",
+        "releaseTag": "item/alpine-workstation-iso/v24.12.1",
+        "chunks": [
+          {
+            "index": 0,
+            "filename": "workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part000",
+            "size": 1932735283,
+            "sha256": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff66667777888899990000",
+            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part000"
+          },
+          {
+            "index": 1,
+            "filename": "workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part001",
+            "size": 1932735283,
+            "sha256": "bbbb2222cccc3333dddd4444eeee5555ffff66667777888899990000aaaa1111",
+            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part001"
+          },
+          {
+            "index": 2,
+            "filename": "workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part002",
+            "size": 343597384,
+            "sha256": "cccc3333dddd4444eeee5555ffff66667777888899990000aaaa1111bbbb2222",
+            "url": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-x86-64-iso__alpine-workstation-24.12.1-x86_64.iso.part002"
+          }
+        ]
+      }
+    },
+    {
+      "fileId": "workstation-arm64-netboot",
+      "label": "Minimal Netboot Image (ARM64 · Single Asset)",
+      "filename": "alpine-workstation-24.12.1-aarch64-netboot.iso",
+      "size": 412876800,
+      "mimeType": "application/x-iso9660-image",
+      "sha256": "8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-arm64-netboot__alpine-workstation-24.12.1-aarch64-netboot.iso"
+    },
+    {
+      "fileId": "workstation-checksums",
+      "label": "Signed SHA256SUMS Verification Manifest",
+      "filename": "SHA256SUMS.asc",
+      "size": 1842,
+      "mimeType": "text/plain",
+      "sha256": "2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Falpine-workstation-iso%2Fv24.12.1/workstation-checksums__SHA256SUMS.asc"
+    }
+  ]
+}

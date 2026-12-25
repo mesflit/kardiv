@@ -1,0 +1,57 @@
+{
+  "id": "solstice-audio-toolkit",
+  "accessionCode": "KDV-2026-005",
+  "name": "Solstice Audio Toolkit",
+  "summary": "Zero-latency spectral analyzer, impulse-response convolver, and archival WAV mastering suite for Linux, macOS, and Windows with full source tarball.",
+  "publisher": "Solstice DSP Workshop",
+  "version": "1.8.2",
+  "license": "Apache-2.0",
+  "contentType": "application",
+  "categories": ["applications"],
+  "subcategories": ["audio-production", "windows-utilities"],
+  "tags": ["audio", "dsp", "linux", "macos", "windows", "appimage", "mastering"],
+  "coverImage": "./covers/solstice-audio.jpg",
+  "uploadedAt": "2026-05-22T15:00:00Z",
+  "updatedAt": "2026-12-16T09:10:00Z",
+  "releaseTag": "item/solstice-audio-toolkit/v1.8.2",
+  "releaseUrl": "https://github.com/kardiv-archive/kardiv/releases/tag/item%2Fsolstice-audio-toolkit%2Fv1.8.2",
+  "featured": false,
+  "relatedIds": ["alpine-workstation-iso", "raster-workbench-modkit"],
+  "provenance": {
+    "sourceType": "maintainer-release",
+    "sourceUrl": "https://github.com/kardiv-archive/kardiv",
+    "verifiedBy": "kardiv-cli v1.0.0"
+  },
+  "files": [
+    {
+      "fileId": "solstice-linux-appimage",
+      "label": "Linux Portable AppImage (x86_64 · PipeWire / JACK)",
+      "filename": "SolsticeAudio-1.8.2-x86_64.AppImage",
+      "size": 71303168,
+      "mimeType": "application/octet-stream",
+      "sha256": "4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fsolstice-audio-toolkit%2Fv1.8.2/solstice-linux-appimage__SolsticeAudio-1.8.2-x86_64.AppImage"
+    },
+    {
+      "fileId": "solstice-windows-zip",
+      "label": "Windows Portable Archive (x64 · WASAPI / ASIO)",
+      "filename": "SolsticeAudio-1.8.2-win64.zip",
+      "size": 65011712,
+      "mimeType": "application/zip",
+      "sha256": "5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fsolstice-audio-toolkit%2Fv1.8.2/solstice-windows-zip__SolsticeAudio-1.8.2-win64.zip"
+    },
+    {
+      "fileId": "solstice-source-tarball",
+      "label": "Complete Source Code Archive (tar.gz)",
+      "filename": "solstice-audio-1.8.2-src.tar.gz",
+      "size": 14680064,
+      "mimeType": "application/gzip",
+      "sha256": "6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a",
+      "delivery": "direct",
+      "downloadUrl": "https://github.com/kardiv-archive/kardiv/releases/download/item%2Fsolstice-audio-toolkit%2Fv1.8.2/solstice-source-tarball__solstice-audio-1.8.2-src.tar.gz"
+    }
+  ]
+}

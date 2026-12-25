@@ -1,0 +1,99 @@
+name: Isolated URL Ingestion (Maintainers Only)
+
+# Security design:
+# - Manual workflow_dispatch only (never triggered by public PRs or issues).
+# - Isolated from GitHub Pages deployment permissions.
+# - Passes all untrusted inputs via environment variables (zero shell interpolation).
+# - Enforces HTTPS-only, host allowlist, DNS SSRF private-IP blocking, byte ceiling,
+#   optional SHA-256 verification, and never executes downloaded files.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: 'Allowlisted HTTPS source URL'
+        required: true
+        type: string
+      content_id:
+        description: 'Target Kardiv content ID (lowercase slug)'
+        required: true
+        type: string
+      version:
+        description: 'Edition version (e.g. 1.0.0)'
+        required: true
+        type: string
+      expected_sha256:
+        description: 'Optional expected 64-char SHA-256 hex digest'
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: 'Validate, ingest, hash, and split without uploading to GitHub Releases'
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  ingest:
+    name: SSRF-Protected URL Ingestion
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Ingest & stage asset without shell interpolation
+        env:
+          INGEST_URL: ${{ inputs.source_url }}
+          INGEST_CONTENT_ID: ${{ inputs.content_id }}
+          INGEST_VERSION: ${{ inputs.version }}
+          INGEST_SHA256: ${{ inputs.expected_sha256 }}
+          INGEST_DRY_RUN: ${{ inputs.dry_run }}
+          KARDIV_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module -e '
+            import path from "node:path";
+            import os from "node:os";
+            import fsp from "node:fs/promises";
+            import { execFileSync } from "node:child_process";
+            import { isValidContentId, isValidVersion, sanitizeFilename } from "./packages/shared/index.js";
+
+            const url = process.env.INGEST_URL || "";
+            const id = process.env.INGEST_CONTENT_ID || "";
+            const version = process.env.INGEST_VERSION || "";
+            const sha = (process.env.INGEST_SHA256 || "").trim();
+            const dryRun = process.env.INGEST_DRY_RUN !== "false";
+
+            if (!isValidContentId(id)) throw new Error("Invalid content_id");
+            if (!isValidVersion(version)) throw new Error("Invalid version");
+
+            const parsed = new URL(url);
+            const filename = sanitizeFilename(path.basename(parsed.pathname) || `${id}.bin`);
+            const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), "kardiv-ingest-"));
+            const outPath = path.join(tmpDir, filename);
+
+            try {
+              const ingestArgs = ["packages/cli/bin/kardiv.js", "ingest", "--url", url, "--out", outPath];
+              if (sha) ingestArgs.push("--sha256", sha);
+              execFileSync(process.execPath, ingestArgs, { stdio: "inherit" });
+
+              const pubArgs = ["packages/cli/bin/kardiv.js", "publish", outPath, "--id", id, "--version", version];
+              if (dryRun) pubArgs.push("--dry-run");
+              execFileSync(process.execPath, pubArgs, { stdio: "inherit" });
+            } finally {
+              await fsp.rm(tmpDir, { recursive: true, force: true });
+            }
+          '

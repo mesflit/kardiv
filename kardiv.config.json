@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "name": "Kardiv",
+    "tagline": "Verifiable digital editions, served from open releases.",
+    "description": "A zero-backend, open-source digital archive and content distribution platform powered by GitHub Releases, GitHub Actions, and static catalogs.",
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "owner": "kardiv-archive",
+    "name": "kardiv",
+    "branch": "main",
+    "siteBaseUrl": "https://kardiv-archive.github.io/kardiv",
+    "issueReportUrl": "https://github.com/kardiv-archive/kardiv/issues/new?template=report-suspicious-file.yml"
+  },
+  "limits": {
+    "githubMaxAssetBytes": 2147483648,
+    "defaultChunkSizeBytes": 1932735283,
+    "minChunkSizeBytes": 1024,
+    "maxChunksPerFile": 500,
+    "maxFileSizeBytes": 107374182400,
+    "maxBrowserBlobFallbackBytes": 536870912,
+    "downloadConcurrency": 3,
+    "maxDownloadConcurrency": 6,
+    "uploadRetryAttempts": 4,
+    "uploadRetryBaseDelayMs": 1500,
+    "downloadRetryAttempts": 3,
+    "ingestMaxFileBytes": 5368709120,
+    "ingestTimeoutMs": 300000,
+    "maxZipCompressionRatio": 100,
+    "maxZipExpandedBytes": 21474836480,
+    "staleMetadataDays": 365
+  },
+  "releaseNaming": {
+    "tagPrefix": "item",
+    "tagSeparator": "/",
+    "stagingPrefix": "staging",
+    "manifestSuffix": ".kardiv-manifest.json",
+    "chunkSuffixPattern": ".part{index}"
+  },
+  "security": {
+    "allowedDownloadHosts": [
+      "github.com",
+      "objects.githubusercontent.com",
+      "release-assets.githubusercontent.com",
+      "raw.githubusercontent.com"
+    ],
+    "allowSameOriginAssets": true,
+    "allowedIngestHosts": [
+      "github.com",
+      "releases.ubuntu.com",
+      "dl-cdn.alpinelinux.org",
+      "archive.org",
+      "zenodo.org",
+      "f-droid.org"
+    ]
+  }
+}

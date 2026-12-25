@@ -1,0 +1,46 @@
+name: Scheduled Archive Verification & Maintenance
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      check_remote_assets:
+        description: 'Run live HTTP HEAD checks against GitHub Release download URLs'
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  verify_archive:
+    name: Verify Catalog Consistency, Links & Freshness
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate catalog schemas and manifests
+        run: npm run validate
+
+      - name: Check archive consistency & stale metadata
+        env:
+          CHECK_REMOTE: ${{ inputs.check_remote_assets }}
+        run: |
+          if [ "$CHECK_REMOTE" = "true" ]; then
+            node scripts/verify-links.js --check-remote
+          else
+            node scripts/verify-links.js
+          fi

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Kardiv mark">
+  <!-- Outer archival folio slipcase -->
+  <rect x="6" y="8" width="52" height="48" rx="4" fill="#181816"/>
+  <!-- Spine hinge rule -->
+  <rect x="14" y="8" width="2.5" height="48" fill="#F6F4EF" opacity="0.22"/>
+  <!-- Indexed catalog card nested inside -->
+  <path d="M21 16H47L52 21V48H21V16Z" fill="#F6F4EF"/>
+  <!-- Top catalog notch fold -->
+  <path d="M47 16V21H52" fill="#DDD7CA"/>
+  <!-- Structural K / archival index bars -->
+  <rect x="26" y="23" width="3.5" height="18" fill="#181816"/>
+  <path d="M31.5 32L40.5 23H45L36 32L45 41H40.5L31.5 32Z" fill="#181816"/>
+  <!-- Vermilion accession seal -->
+  <circle cx="10.25" cy="18" r="2.25" fill="#B34224"/>
+</svg>

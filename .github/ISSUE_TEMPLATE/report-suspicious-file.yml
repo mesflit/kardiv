@@ -1,0 +1,39 @@
+name: Report Suspicious File or Provenance Issue
+description: Report a checksum mismatch, suspected tampering, broken license attribution, or suspicious binary in the Kardiv archive.
+title: '[Suspicious Content] '
+labels: ['security', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping preserve the integrity of the archive. Remember that SHA-256 digests prove byte integrity from publication, not software safety.
+  - type: input
+    id: item_id
+    attributes:
+      label: Content ID & Release Tag
+      placeholder: e.g. linotype-atlas-apk (item/linotype-atlas-apk/v2.4.0)
+    validations:
+      required: true
+  - type: input
+    id: observed_sha256
+    attributes:
+      label: Observed SHA-256 Checksum (if applicable)
+      placeholder: 64-character hexadecimal digest
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Nature of Concern
+      options:
+        - Suspected malicious binary / trojanized upstream build
+        - Checksum or manifest mismatch
+        - Misrepresented provenance or license violation
+        - Broken or missing release asset
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Evidence & Reproduction Details
+      description: Provide links, verification output, or analysis notes. Do not attach live malware payloads.
+    validations:
+      required: true

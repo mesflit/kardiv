@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Kardiv monochrome mark">
+  <rect x="6" y="8" width="52" height="48" rx="4" stroke="currentColor" stroke-width="3"/>
+  <line x1="16" y1="8" x2="16" y2="56" stroke="currentColor" stroke-width="2.5"/>
+  <rect x="23" y="21" width="3.5" height="22" fill="currentColor"/>
+  <path d="M29 32L39.5 21H44.5L34 32L44.5 43H39.5L29 32Z" fill="currentColor"/>
+  <circle cx="11" cy="18" r="2.2" fill="currentColor"/>
+</svg>
